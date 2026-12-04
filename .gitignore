@@ -229,3 +229,5 @@ data/processed/*
 .env
 .venv/
 *.ipynb_checkpoints
+
+notebooks/scratch*.ipynb
