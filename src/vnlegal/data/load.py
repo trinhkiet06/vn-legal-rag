@@ -3,9 +3,9 @@ from pathlib import Path
 import pandas as pd
 
 
-def load_corpus(path: Path) -> pd.DataFrame: # type: ignore
+def load_corpus(path: Path) -> pd.DataFrame:  # type: ignore
     """Đọc corpus điều luật.
-    
+
     Đầu ra gồm các cột: doc_id, law_id, article_id, title, text, content
       - doc_id     : đổi tên từ cột 'id'
       - law_id     : phần trước dấu '#' CUỐI CÙNG trong doc_id
@@ -13,8 +13,16 @@ def load_corpus(path: Path) -> pd.DataFrame: # type: ignore
       - content    : title + "\\n" + text, đã .strip()
     """
     df = pd.read_parquet(path)
-    df1 = df.rename(columns={'id','doc_id'}) # type: ignore  # noqa: F841
-    
+
+    corpus = df.rename(columns={"id": "doc_id"})  # type: ignore
+
+    corpus[["law_id", "article_id"]] = corpus["doc_id"].str.rsplit(
+        "#", n=1, expand=True
+    )
+
+    corpus["content"] = (corpus["title"] + "\n" + corpus["text"]).str.strip()
+
+    return corpus[["doc_id", "law_id", "article_id", "title", "text", "content"]]
 
 
 def load_queries(queries_path: Path, qrels_path: Path) -> pd.DataFrame:
@@ -24,4 +32,19 @@ def load_queries(queries_path: Path, qrels_path: Path) -> pd.DataFrame:
       - relevant_ids : list các doc_id đúng của câu hỏi đó
     Chỉ giữ những câu hỏi có trong file qrels được truyền vào.
     """
-    # TODO: bạn tự viết
+    queries = pd.read_parquet(queries_path)
+    qrels = pd.read_parquet(qrels_path)
+
+    qrels_g = qrels.groupby("query_id")["corpus_id"].agg(list)
+
+    qrels_train = pd.merge(qrels_g, queries, how="left", on="query_id")
+
+    qrels_train = qrels_train.rename(
+        columns={"query_id": "qid", "corpus_id": "relevant_ids"}
+    )
+
+    assert (
+        qrels_train["question"].notna().all()
+    ), "Có qid trong qrels nhưng thiếu nội dung câu hỏi!"
+
+    return qrels_train[["qid", "question", "relevant_ids"]]
