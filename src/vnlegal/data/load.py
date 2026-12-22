@@ -57,9 +57,9 @@ def load_processed_queries(path: Path) -> pd.DataFrame:
     hàm này đổi lại thành list của Python.
     """
 
-    # TODO 1: đọc file parquet
     querries = pd.read_parquet(path)
-    # TODO 2: đổi mỗi ô của cột relevant_ids thành list
-    querries["relevant_ids"] = querries["relevant_ids"].map(lambda x: x.tolist()) # type: ignore
-    # TODO 3: trả về DataFrame
+
+    # đổi mỗi ô của cột relevant_ids thành list
+    querries["relevant_ids"] = querries["relevant_ids"].map(lambda x: x.tolist())  # type: ignore
+
     return querries
