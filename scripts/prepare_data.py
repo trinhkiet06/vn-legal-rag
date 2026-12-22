@@ -5,7 +5,7 @@ import pandas as pd
 
 ROOT = (
     Path(__file__).resolve().parents[1]
-)  # TODO: gốc repo, tính từ vị trí của chính file này (__file__)
+)  # gốc repo, tính từ vị trí của chính file này (__file__)
 sys.path.append(str(ROOT / "src"))
 
 from vnlegal.data.load import load_corpus, load_queries
