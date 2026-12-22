@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 
 import pandas as pd
-
+import src 
 ROOT = Path(__file__).resolve().parents[1]  # TODO: gốc repo, tính từ vị trí của chính file này (__file__)
 sys.path.append(str(ROOT / "src")) 
 
@@ -30,5 +30,8 @@ def main() -> None:
     
     dev = pd.read_parquet(OUT / "queries_dev.parquet")
     print(type(dev.loc[0, "relevant_ids"]))
+
+ 
+    
 if __name__ == "__main__":
     main()
