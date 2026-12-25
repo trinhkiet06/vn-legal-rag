@@ -1,7 +1,6 @@
 import sys
 from pathlib import Path
 
-import pandas as pd
 from datasets import load_dataset
 
 ROOT = (
