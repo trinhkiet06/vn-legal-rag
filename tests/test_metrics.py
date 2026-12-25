@@ -14,7 +14,7 @@ def test_recall_at_k():
 
 def test_mrr():
     """Đáp án đúng đầu tiên đứng ở vị trí 2."""
-    assert mrr(RETRIEVED, RELEVANT)
+    assert mrr(RETRIEVED, RELEVANT) == 0.5
 
 
 def test_khong_tim_thay():
