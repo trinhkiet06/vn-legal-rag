@@ -7,9 +7,9 @@ RELEVANT = ["A", "C"]
 def test_recall_at_k():
     """Recall@1, @3, @5 của ví dụ trên."""
     # 3 dòng assert, mỗi dòng một giá trị k
-    assert recall_at_k(RETRIEVED, RELEVANT, 1)
-    assert recall_at_k(RETRIEVED, RELEVANT, 3)
-    assert recall_at_k(RETRIEVED, RELEVANT, 5)
+    assert recall_at_k(RETRIEVED, RELEVANT, 1) == 0.0
+    assert recall_at_k(RETRIEVED, RELEVANT, 3) == 0.5
+    assert recall_at_k(RETRIEVED, RELEVANT, 5) == 1.0
 
 
 def test_mrr():
